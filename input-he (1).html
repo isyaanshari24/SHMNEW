@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="theme-color" id="tc" content="#0f1117"/>
+<title>Request HE — PT. SHM</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#f8fafb;--fg:#111318;--card:#fff;
+  --muted:#f1f3f4;--muted-fg:#6b7280;
+  --primary:#16a34a;--primary-fg:#f0fdf4;
+  --p8:rgba(22,163,74,.08);--p12:rgba(22,163,74,.12);
+  --p15:rgba(22,163,74,.15);--p30:rgba(22,163,74,.30);
+  --border:rgba(0,0,0,.09);--border2:rgba(0,0,0,.05);
+  --ib:rgba(0,0,0,.03);--ibr:rgba(0,0,0,.12);
+  --ring:#16a34a;
+  --red:#dc2626;--r10:rgba(220,38,38,.10);--r20:rgba(220,38,38,.18);
+  --blue:#3b82f6;--b10:rgba(59,130,246,.10);--b30:rgba(59,130,246,.30);
+  --amber:#f59e0b;--a10:rgba(245,158,11,.10);--a30:rgba(245,158,11,.30);
+  --violet:#8b5cf6;--v10:rgba(139,92,246,.10);--v30:rgba(139,92,246,.30);
+  --r:0.875rem;
+}
+[data-theme=dark]{
+  --bg:#0f1117;--fg:#f1f5f9;--card:#161b24;
+  --muted:#1e2533;--muted-fg:#8b9ab1;
+  --primary:#22c55e;--primary-fg:#052e16;
+  --p8:rgba(34,197,94,.08);--p12:rgba(34,197,94,.12);
+  --p15:rgba(34,197,94,.15);--p30:rgba(34,197,94,.30);
+  --border:rgba(255,255,255,.07);--border2:rgba(255,255,255,.04);
+  --ib:rgba(255,255,255,.04);--ibr:rgba(255,255,255,.10);
+  --ring:#22c55e;
+  --red:#f87171;--r10:rgba(248,113,113,.12);--r20:rgba(248,113,113,.22);
+  --blue:#60a5fa;--b10:rgba(96,165,250,.10);--b30:rgba(96,165,250,.30);
+  --amber:#fbbf24;--a10:rgba(251,191,36,.10);--a30:rgba(251,191,36,.30);
+  --violet:#a78bfa;--v10:rgba(167,139,250,.10);--v30:rgba(167,139,250,.30);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-tap-highlight-color:transparent}
+body{font-family:'Geist',-apple-system,sans-serif;font-size:14px;line-height:1.5;
+  color:var(--fg);background:var(--bg);min-height:100dvh;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+/* HEADER */
+.hdr{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;
+  height:56px;padding:0 16px;
+  background:color-mix(in srgb,var(--bg) 85%,transparent);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border)}
+.hdr-logo{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.hdr-logo svg rect{fill:var(--b10)}
+.hdr-logo svg path{stroke:var(--blue)}
+.hdr-ttl{font-size:15px;font-weight:700;letter-spacing:-.2px}
+.hdr-right{display:flex;gap:6px;flex-shrink:0}
+.icon-btn{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;background:var(--muted);border:1px solid var(--border);
+  font-size:15px;transition:background .15s}
+.icon-btn:hover{background:var(--b10)}
+
+/* BODY */
+.body{padding:14px 16px 40px;max-width:600px;margin:0 auto}
+
+/* CARD */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  overflow:hidden;margin-bottom:12px}
+.card-hdr{padding:13px 16px;border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:10px}
+.cico{width:30px;height:30px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.cg{background:var(--p12)} .ca{background:var(--a10)} .cb{background:var(--b10)}
+.cv{background:var(--v10)} .cr{background:var(--r10)}
+.card-ttl{font-size:13px;font-weight:700}
+.card-sub{font-size:11px;color:var(--muted-fg);margin-top:1px}
+.card-body{padding:16px}
+
+/* FORM */
+.fs{display:flex;flex-direction:column;gap:12px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:380px){.fr{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:5px}
+.flbl{font-size:12px;font-weight:600;color:var(--fg)}
+.flbl .opt{font-weight:400;color:var(--muted-fg);font-size:11px}
+input[type=text],input[type=date]{
+  font-family:'Geist',sans-serif;font-size:14px;color:var(--fg);
+  background:var(--ib);border:1px solid var(--ibr);border-radius:10px;
+  padding:0 12px;width:100%;height:40px;outline:none;
+  transition:border-color .15s,box-shadow .15s}
+input[type=text]:focus,input[type=date]:focus{
+  border-color:var(--ring);box-shadow:0 0 0 3px var(--p15)}
+input::placeholder{color:var(--muted-fg)}
+input[type=date]{font-family:'Geist Mono',monospace;font-size:13px}
+select{font-family:'Geist',sans-serif;font-size:14px;color:var(--fg);
+  background:var(--ib);border:1px solid var(--ibr);border-radius:10px;
+  padding:0 12px;width:100%;height:40px;outline:none;-webkit-appearance:none;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238b9ab1' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;padding-right:34px;
+  transition:border-color .15s,box-shadow .15s}
+select:focus{border-color:var(--ring);box-shadow:0 0 0 3px var(--p15)}
+textarea{font-family:'Geist',sans-serif;font-size:14px;color:var(--fg);
+  background:var(--ib);border:1px solid var(--ibr);border-radius:10px;
+  padding:10px 12px;width:100%;min-height:76px;outline:none;resize:vertical;
+  transition:border-color .15s,box-shadow .15s}
+textarea:focus{border-color:var(--ring);box-shadow:0 0 0 3px var(--p15)}
+textarea::placeholder{color:var(--muted-fg)}
+
+/* SUBCON ROW */
+.subcon-row{display:flex;align-items:center;gap:10px;
+  background:var(--b10);border:1px solid var(--b30);border-radius:10px;
+  padding:10px 14px;margin-bottom:14px}
+.subcon-lbl{font-size:11px;color:var(--muted-fg);margin-bottom:1px}
+.subcon-val{font-size:14px;font-weight:700;color:var(--fg)}
+
+/* MULTI-SELECT BUTTONS (shared pattern: kapal & alat) */
+.ms-chips{display:flex;flex-wrap:wrap;gap:6px;min-height:32px;margin-bottom:10px}
+.ms-chip{display:flex;align-items:center;gap:5px;
+  border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;}
+.ms-chip-kapal{background:var(--p12);color:var(--primary);border:1px solid var(--p30)}
+.ms-chip-alat{background:var(--b10);color:var(--blue);border:1px solid var(--b30)}
+.ms-chip-del{font-size:14px;line-height:1;opacity:.7;transition:opacity .15s}
+.ms-chip-del:hover{opacity:1}
+.ms-empty-hint{font-size:12px;color:var(--muted-fg);padding:4px 0}
+
+.ms-list-wrap{border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:10px}
+.ms-list-item{display:flex;align-items:center;justify-content:space-between;
+  padding:10px 14px;font-size:13px;font-weight:500;
+  border-bottom:1px solid var(--border2);cursor:pointer;transition:background .1s}
+.ms-list-item:last-child{border-bottom:none}
+.ms-list-item.on-kapal{color:var(--primary);font-weight:700;background:var(--p8)}
+.ms-list-item.on-alat{color:var(--blue);font-weight:700;background:var(--b10)}
+.ms-list-item:hover{filter:brightness(.96)}
+.ms-list-chk{width:20px;height:20px;border-radius:5px;flex-shrink:0;
+  border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;
+  font-size:12px;transition:all .15s}
+.ms-list-item.on-kapal .ms-list-chk{background:var(--primary);border-color:var(--primary);color:var(--primary-fg)}
+.ms-list-item.on-alat .ms-list-chk{background:var(--blue);border-color:var(--blue);color:#fff}
+.ms-list-empty{padding:14px;text-align:center;font-size:13px;color:var(--muted-fg)}
+
+.ms-actions{display:flex;gap:8px;flex-wrap:wrap}
+.ms-act-add{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:9px;
+  font-size:12px;font-weight:600;border:1.5px dashed var(--border);color:var(--muted-fg);transition:all .15s}
+.ms-act-add:hover{border-color:var(--primary);color:var(--primary);background:var(--p8)}
+.ms-act-add.blue:hover{border-color:var(--blue);color:var(--blue);background:var(--b10)}
+.ms-act-del{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:9px;
+  font-size:12px;font-weight:600;border:1.5px solid var(--border);color:var(--muted-fg);background:var(--muted);transition:all .15s}
+.ms-act-del:hover{border-color:var(--red);color:var(--red);background:var(--r10)}
+
+.ms-add-form{display:none;margin-top:10px;background:var(--muted);border:1px solid var(--border);
+  border-radius:10px;padding:12px;flex-direction:column;gap:8px}
+.ms-add-form.open{display:flex}
+.ms-add-row{display:flex;gap:8px}
+.ms-add-row input{flex:1}
+
+/* WAKTU BUTTONS */
+.waktu-btns{display:flex;gap:7px;flex-wrap:wrap}
+.waktu-btn{padding:9px 18px;border-radius:10px;font-size:13px;font-weight:600;
+  border:1.5px solid var(--border);color:var(--muted-fg);background:var(--muted);transition:all .15s}
+.waktu-btn.on{background:var(--amber);color:#fff;border-color:var(--amber)}
+.waktu-btn:hover:not(.on){border-color:var(--amber);color:var(--amber);background:var(--a10)}
+
+/* BLOK PEKERJAAN */
+.blok-container{display:flex;flex-direction:column;gap:12px}
+.blok-card{background:var(--muted);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.blok-card-hdr{display:flex;align-items:center;justify-content:space-between;
+  padding:10px 14px;border-bottom:1px solid var(--border2)}
+.blok-alat-name{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--blue)}
+.blok-alat-ico{width:24px;height:24px;border-radius:6px;background:var(--b10);
+  display:flex;align-items:center;justify-content:center;font-size:12px}
+.blok-add-btn{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;
+  color:var(--primary);padding:5px 10px;border-radius:8px;background:var(--p8);transition:background .15s}
+.blok-add-btn:hover{background:var(--p15)}
+.blok-items{padding:8px 14px 10px;display:flex;flex-direction:column;gap:8px}
+.blok-item{background:var(--card);border:1px solid var(--border2);border-radius:10px;overflow:hidden}
+.blok-item-fields{display:flex;flex-direction:column;gap:8px;padding:10px 12px}
+.blok-item-num{width:20px;height:20px;border-radius:50%;background:var(--blue);
+  color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.blok-item-header{display:flex;align-items:center;gap:8px}
+.blok-item-del{color:var(--muted-fg);font-size:14px;margin-left:auto;padding:2px;
+  border-radius:5px;transition:color .15s,background .15s}
+.blok-item-del:hover{color:var(--red);background:var(--r10)}
+.blok-empty{padding:12px 14px;font-size:12px;color:var(--muted-fg);font-style:italic}
+.blok-add-item-row{padding:8px 14px;border-top:1px solid var(--border2);
+  display:flex;flex-direction:column;gap:8px}
+.blok-add-item-row.hidden{display:none}
+.blok-add-fields{display:flex;flex-direction:column;gap:8px}
+.blok-save-row{display:flex;gap:8px}
+
+/* PREVIEW */
+.prev-box{background:var(--muted);border:1px solid var(--border);border-radius:12px;
+  padding:14px;font-family:'Geist Mono',monospace;font-size:12px;line-height:1.9;
+  color:var(--fg);white-space:pre-wrap;overflow-x:auto}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:42px;padding:0 18px;border-radius:12px;font-size:14px;font-weight:700;
+  transition:all .15s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-p{background:var(--primary);color:var(--primary-fg)}
+.btn-p:hover{filter:brightness(1.05)}
+.btn-b{background:var(--blue);color:#fff}
+.btn-b:hover{filter:brightness(1.05)}
+.btn-o{background:transparent;color:var(--fg);border:1.5px solid var(--border)}
+.btn-o:hover{background:var(--muted)}
+.btn-g{background:var(--muted);color:var(--fg);border:1px solid var(--border)}
+.btn-g:hover{border-color:var(--primary);color:var(--primary)}
+.btn-sm{height:34px;padding:0 12px;font-size:12px;border-radius:9px}
+.btn-xs{height:28px;padding:0 10px;font-size:11px;border-radius:7px}
+.btn-fw{width:100%}
+.brow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.brow2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+
+/* DIALOG */
+.overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.5);
+  display:none;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.dlg{background:var(--card);border-radius:20px 20px 0 0;padding:24px 20px 32px;
+  width:100%;max-width:420px;border-top:1px solid var(--border)}
+.dlg-ttl{font-size:16px;font-weight:800;margin-bottom:6px}
+.dlg-desc{font-size:13px;color:var(--muted-fg);margin-bottom:20px;line-height:1.5}
+.dlg-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dlg-cancel{background:var(--muted);color:var(--fg);height:44px;border-radius:12px;font-size:14px;font-weight:700}
+.dlg-ok{background:var(--red);color:#fff;height:44px;border-radius:12px;font-size:14px;font-weight:700}
+
+/* TOAST */
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(6px);
+  background:var(--fg);color:var(--bg);padding:10px 20px;border-radius:20px;
+  font-size:13px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25);
+  opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:9999;white-space:nowrap}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-logo">
+    <svg width="30" height="30" viewBox="0 0 48 48" fill="none">
+      <rect x="4" y="4" width="40" height="40" rx="11"/>
+      <path d="M15 33V15M15 33H33M24 33V22M33 33V20" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="hdr-ttl">Request Heavy Equipment</span>
+  </div>
+  <div class="hdr-right">
+    <button class="icon-btn" id="theme-btn" onclick="toggleTheme()">🌙</button>
+  </div>
+</header>
+
+<div class="body">
+
+  <!-- SUBCONTRACTOR (frozen) -->
+  <div class="subcon-row">
+    <div style="font-size:20px;flex-shrink:0">🏢</div>
+    <div>
+      <div class="subcon-lbl">Subkontraktor</div>
+      <div class="subcon-val">PT. SUMBER HAYATI MANDIRI</div>
+    </div>
+  </div>
+
+  <!-- TANGGAL -->
+  <div class="card">
+    <div class="card-hdr">
+      <div class="cico ca">📅</div>
+      <div><div class="card-ttl">Tanggal</div></div>
+    </div>
+    <div class="card-body">
+      <div class="field">
+        <label class="flbl">Tanggal Request</label>
+        <input type="date" id="tgl"/>
+      </div>
+    </div>
+  </div>
+
+  <!-- KAPAL / PROJECT MULTI-SELECT -->
+  <div class="card">
+    <div class="card-hdr">
+      <div class="cico cg">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2"/>
+          <path d="M7 20V10M12 20V4M17 20v-6"/>
+          <path d="M2 16l3-3 3 3 4-4 3 3 3-3 2 2"/>
+        </svg>
+      </div>
+      <div>
+        <div class="card-ttl">Project / Kapal</div>
+        <div class="card-sub">Bisa pilih lebih dari satu</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="ms-chips" id="kapal-chips"><span class="ms-empty-hint">Belum ada kapal dipilih</span></div>
+      <div class="ms-list-wrap" id="kapal-list"></div>
+      <div class="ms-actions">
+        <button class="ms-act-add" type="button" onclick="showAddMS('kapal')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Tambah Kapal
+        </button>
+        <button class="ms-act-del" type="button" onclick="promptDelMS('kapal')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6M9 6V4h6v2"/></svg>
+          Hapus Kapal
+        </button>
+      </div>
+      <div class="ms-add-form" id="kapal-add-form">
+        <div class="ms-add-row">
+          <input type="text" id="new-kapal" placeholder="Nama kapal / project baru..."/>
+          <button class="btn btn-p btn-sm" onclick="addMS('kapal')">Tambah</button>
+          <button class="btn btn-g btn-sm" onclick="hideAddMS('kapal')">✕</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WAKTU (buttons) -->
+  <div class="card">
+    <div class="card-hdr">
+      <div class="cico ca">⏰</div>
+      <div>
+        <div class="card-ttl">Waktu</div>
+        <div class="card-sub">Sesi penggunaan alat berat</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="waktu-btns">
+        <button class="waktu-btn" data-v="PAGI" onclick="setWaktu(this)">🌅 PAGI</button>
+        <button class="waktu-btn" data-v="SIANG" onclick="setWaktu(this)">☀️ SIANG</button>
+        <button class="waktu-btn" data-v="SORE" onclick="setWaktu(this)">🌆 SORE</button>
+        <button class="waktu-btn" data-v="MALAM" onclick="setWaktu(this)">🌙 MALAM</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALAT BERAT MULTI-SELECT -->
+  <div class="card">
+    <div class="card-hdr">
+      <div class="cico cb">🏗️</div>
+      <div>
+        <div class="card-ttl">Alat Berat</div>
+        <div class="card-sub">Pilih satu atau lebih alat yang dibutuhkan</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="ms-chips" id="alat-chips"><span class="ms-empty-hint">Belum ada alat dipilih</span></div>
+      <div class="ms-list-wrap" id="alat-list"></div>
+      <div class="ms-actions">
+        <button class="ms-act-add blue" type="button" onclick="showAddMS('alat')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Tambah Alat
+        </button>
+        <button class="ms-act-del" type="button" onclick="promptDelMS('alat')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6M9 6V4h6v2"/></svg>
+          Hapus Alat
+        </button>
+      </div>
+      <div class="ms-add-form" id="alat-add-form">
+        <div class="ms-add-row">
+          <input type="text" id="new-alat" placeholder="cth. CRANE / FORKLIFT / EXCAVATOR..."/>
+          <button class="btn btn-b btn-sm" onclick="addMS('alat')">Tambah</button>
+          <button class="btn btn-g btn-sm" onclick="hideAddMS('alat')">✕</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REKOMENDASI UNIT -->
+  <div class="card">
+    <div class="card-hdr">
+      <div class="cico cv">💡</div>
+      <div>
+        <div class="card-ttl">Rekomendasi Unit</div>
+        <div class="card-sub" style="font-style:italic">Opsional</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="field">
+        <input type="text" id="rekomendasi" placeholder="cth. Unit 3 / Crane Komatsu PC200"/>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOK PEKERJAAN -->
+  <div class="card">
+    <div class="card-hdr">
+      <div class="cico cb">📋</div>
+      <div>
+        <div class="card-ttl">Blok Pekerjaan</div>
+        <div class="card-sub">Rincian pekerjaan per alat berat</div>
+      </div>
+    </div>
+    <div class="card-body" style="padding-top:12px">
+      <div id="blok-hint" style="font-size:12px;color:var(--muted-fg);margin-bottom:12px;display:none">
+        ⬆️ Pilih alat berat terlebih dahulu untuk mengisi blok pekerjaan.
+      </div>
+      <div class="blok-container" id="blok-container"></div>
+    </div>
+  </div>
+
+  <!-- PREVIEW & AKSI -->
+  <div class="card">
+    <div class="card-hdr">
+      <div class="cico ca">💬</div>
+      <div>
+        <div class="card-ttl">Preview & Kirim WA</div>
+        <div class="card-sub">Generate request untuk grup WhatsApp</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="brow2">
+        <button class="btn btn-o" onclick="genPreview()">Preview WA</button>
+        <button class="btn btn-p" onclick="saveToGAS()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+            <polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>
+          </svg>
+          Simpan
+        </button>
+      </div>
+      <div id="prev-section" style="display:none;margin-top:14px">
+        <div class="prev-box" id="prev-box"></div>
+        <div class="brow">
+          <button class="btn btn-g btn-sm" style="flex:1" onclick="copyPrev()">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            Salin Teks
+          </button>
+          <button class="btn btn-p btn-sm" style="flex:1" onclick="shareWA()">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+              <polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>
+            </svg>
+            Buka WA
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- DIALOG -->
+<div class="overlay" id="dlg-ov" onclick="closeDlg()">
+  <div class="dlg" onclick="event.stopPropagation()">
+    <div class="dlg-ttl" id="dlg-ttl">—</div>
+    <div class="dlg-desc" id="dlg-desc">—</div>
+    <div class="dlg-btns">
+      <button class="dlg-cancel" onclick="closeDlg()">Batal</button>
+      <button class="dlg-ok" id="dlg-ok" onclick="doDlg()">Hapus</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const GAS="https://script.google.com/macros/s/AKfycbyxCw9WY7Euwr__z5Lws7hhi9TaaDCHVj6CcnjzjY_jtOgDbhIUWtilfNsvxQHBYYnzNA/exec";
+const SUBCON="PT. SUMBER HAYATI MANDIRI";
+const SUBCON_SHORT="PT. SHM";
+
+/* ── THEME ── */
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  document.getElementById('theme-btn').textContent=t==='dark'?'☀️':'🌙';
+  document.getElementById('tc').content=t==='dark'?'#0f1117':'#f8fafb';
+  localStorage.setItem('shm-theme',t);
+}
+function toggleTheme(){applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');}
+(function(){applyTheme(localStorage.getItem('shm-theme')||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));})();
+
+/* ── UTILS ── */
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on');},3000);}
+function today(){return new Date().toISOString().split('T')[0];}
+function v(id){var el=document.getElementById(id);return el?el.value.trim():'';}
+function fmtTgl(iso){
+  if(!iso)return{tgl:'—',hari:'—'};
+  var d=new Date(iso);
+  var HARI=['MINGGU','SENIN','SELASA','RABU','KAMIS','JUMAT','SABTU'];
+  return{
+    tgl:d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear(),
+    hari:HARI[d.getDay()]
+  };
+}
+
+/* ── INIT ── */
+document.getElementById('tgl').value=today();
+
+/* ── STATE ── */
+var kapals=JSON.parse(localStorage.getItem('shm-kapal')||'[]');
+var alats=JSON.parse(localStorage.getItem('shm-alat')||'[]');
+var selKapals=[];
+var selAlats=[];
+var curWaktu='';
+/* blok pekerjaan: {alatName: [{kapal, pekerjaan, lokasi}]} */
+var blokData={};
+var dlgAction=null;
+
+function saveKapals(){localStorage.setItem('shm-kapal',JSON.stringify(kapals));}
+function saveAlats(){localStorage.setItem('shm-alat',JSON.stringify(alats));}
+
+/* ── GENERIC MULTI-SELECT ── */
+function renderMSList(type){
+  var arr=type==='kapal'?kapals:alats;
+  var selArr=type==='kapal'?selKapals:selAlats;
+  var el=document.getElementById(type+'-list');
+  var onCls='on-'+type;
+  if(!arr.length){
+    el.innerHTML='<div class="ms-list-empty">Belum ada '+type+'. Tambahkan terlebih dahulu.</div>';
+    return;
+  }
+  el.innerHTML=arr.map(function(k){
+    var on=selArr.indexOf(k)>-1;
+    return '<div class="ms-list-item'+(on?' '+onCls:'')+'" onclick="toggleMS(\''+type+'\',\''+k.replace(/'/g,"\\'")+'\')">'
+      +'<span>'+k+'</span>'
+      +'<div class="ms-list-chk">'+(on?'✓':'')+'</div>'
+      +'</div>';
+  }).join('');
+}
+
+function renderMSChips(type){
+  var selArr=type==='kapal'?selKapals:selAlats;
+  var el=document.getElementById(type+'-chips');
+  var chipCls='ms-chip-'+type;
+  if(!selArr.length){
+    el.innerHTML='<span class="ms-empty-hint">Belum ada '+type+' dipilih</span>';
+    return;
+  }
+  el.innerHTML=selArr.map(function(k){
+    return '<div class="ms-chip '+chipCls+'">'+k
+      +'<button class="ms-chip-del" onclick="removeSelMS(\''+type+'\',\''+k.replace(/'/g,"\\'")+'\')" type="button">×</button>'
+      +'</div>';
+  }).join('');
+}
+
+function toggleMS(type,k){
+  var selArr=type==='kapal'?selKapals:selAlats;
+  var idx=selArr.indexOf(k);
+  if(idx>-1) selArr.splice(idx,1);
+  else selArr.push(k);
+  renderMSList(type);renderMSChips(type);
+  if(type==='alat') rebuildBlok();
+}
+
+function removeSelMS(type,k){
+  if(type==='kapal') selKapals=selKapals.filter(function(x){return x!==k;});
+  else{selAlats=selAlats.filter(function(x){return x!==k;});rebuildBlok();}
+  renderMSList(type);renderMSChips(type);
+}
+
+function showAddMS(type){
+  document.getElementById(type+'-add-form').classList.add('open');
+  setTimeout(function(){document.getElementById('new-'+type).focus();},80);
+}
+function hideAddMS(type){
+  document.getElementById(type+'-add-form').classList.remove('open');
+  document.getElementById('new-'+type).value='';
+}
+function addMS(type){
+  var arr=type==='kapal'?kapals:alats;
+  var nm=document.getElementById('new-'+type).value.trim().toUpperCase();
+  if(!nm){toast('⚠️ Nama tidak boleh kosong');return;}
+  if(arr.indexOf(nm)>-1){toast('⚠️ Sudah ada dalam daftar');return;}
+  arr.push(nm);
+  if(type==='kapal') saveKapals(); else saveAlats();
+  renderMSList(type);hideAddMS(type);
+  toast('✅ "'+nm+'" ditambahkan');
+}
+function promptDelMS(type){
+  var arr=type==='kapal'?kapals:alats;
+  if(!arr.length){toast('⚠️ Belum ada '+type+' untuk dihapus');return;}
+  var opts=arr.map(function(k,i){return (i+1)+'. '+k;}).join('\n');
+  var target=prompt('Pilih nomor '+type+' yang ingin dihapus:\n\n'+opts);
+  if(!target)return;
+  var idx=parseInt(target,10)-1;
+  if(isNaN(idx)||idx<0||idx>=arr.length){toast('⚠️ Nomor tidak valid');return;}
+  var nm=arr[idx];
+  showDlg('Hapus '+type+'?','"'+nm+'" akan dihapus dari daftar.','Hapus',function(){
+    arr.splice(idx,1);
+    if(type==='kapal'){saveKapals();selKapals=selKapals.filter(function(k){return k!==nm;});}
+    else{saveAlats();selAlats=selAlats.filter(function(k){return k!==nm;});rebuildBlok();}
+    renderMSList(type);renderMSChips(type);closeDlg();toast('🗑️ "'+nm+'" dihapus');
+  });
+}
+
+/* ── WAKTU ── */
+function setWaktu(btn){
+  curWaktu=btn.dataset.v;
+  document.querySelectorAll('.waktu-btn').forEach(function(b){b.classList.toggle('on',b.dataset.v===curWaktu);});
+}
+
+/* ── BLOK PEKERJAAN ── */
+/* blokData[alatName] = [{id, kapal, pekerjaan, lokasi}] */
+
+function rebuildBlok(){
+  /* tambah key baru, buang yg tidak dipilih */
+  selAlats.forEach(function(a){
+    if(!blokData[a]) blokData[a]=[];
+  });
+  Object.keys(blokData).forEach(function(a){
+    if(selAlats.indexOf(a)===-1) delete blokData[a];
+  });
+  renderBlok();
+}
+
+function renderBlok(){
+  var container=document.getElementById('blok-container');
+  var hint=document.getElementById('blok-hint');
+  if(!selAlats.length){
+    container.innerHTML='';
+    hint.style.display='block';
+    return;
+  }
+  hint.style.display='none';
+  container.innerHTML=selAlats.map(function(alatName){
+    var items=blokData[alatName]||[];
+    var aKey=alatName.replace(/[^a-zA-Z0-9]/g,'_');
+    var itemsHtml=items.length?items.map(function(item,i){
+      return '<div class="blok-item">'
+        +'<div class="blok-item-fields">'
+          +'<div class="blok-item-header">'
+            +'<div class="blok-item-num">'+(i+1)+'</div>'
+            +'<select onchange="blokSetField(\''+alatName+'\','+i+',\'kapal\',this.value)" style="flex:1;height:32px;font-size:12px">'
+              +selKapals.map(function(k){return '<option value="'+k+'"'+(k===item.kapal?' selected':'')+'>'+k+'</option>';}).join('')
+            +'</select>'
+            +'<button class="blok-item-del" onclick="blokRemoveItem(\''+alatName+'\','+i+')" type="button">✕</button>'
+          +'</div>'
+          +'<textarea placeholder="Pekerjaan..." style="min-height:56px;font-size:13px" oninput="blokSetField(\''+alatName+'\','+i+',\'pekerjaan\',this.value)">'+item.pekerjaan+'</textarea>'
+          +'<input type="text" placeholder="📍 Lokasi..." style="font-size:13px" value="'+item.lokasi+'" oninput="blokSetField(\''+alatName+'\','+i+',\'lokasi\',this.value)"/>'
+        +'</div>'
+      +'</div>';
+    }).join(''):'<div class="blok-empty">Belum ada pekerjaan. Klik "+ Tambah" untuk menambahkan.</div>';
+
+    /* dropdown kapal untuk blok baru */
+    var kapalOpts=selKapals.length
+      ?selKapals.map(function(k){return '<option value="'+k+'">'+k+'</option>';}).join('')
+      :'<option value="">— Pilih kapal dulu —</option>';
+
+    return '<div class="blok-card">'
+      +'<div class="blok-card-hdr">'
+        +'<div class="blok-alat-name"><div class="blok-alat-ico">🏗️</div>'+alatName+'</div>'
+        +'<button class="blok-add-btn" onclick="blokShowAdd(\''+alatName+'\')" type="button">'
+          +'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>'
+          +'Tambah'
+        +'</button>'
+      +'</div>'
+      +'<div class="blok-items" id="blok-items-'+aKey+'">'+itemsHtml+'</div>'
+      +'<div class="blok-add-item-row hidden" id="blok-add-'+aKey+'">'
+        +'<div class="blok-add-fields">'
+          +'<div class="field"><label class="flbl" style="font-size:11px">Project / Kapal</label>'
+            +'<select id="blok-kapal-'+aKey+'" style="height:36px;font-size:13px">'+kapalOpts+'</select>'
+          +'</div>'
+          +'<div class="field"><label class="flbl" style="font-size:11px">Pekerjaan</label>'
+            +'<textarea id="blok-pek-'+aKey+'" placeholder="Tulis rincian pekerjaan..." style="min-height:60px;font-size:13px"></textarea>'
+          +'</div>'
+          +'<div class="field"><label class="flbl" style="font-size:11px">Lokasi</label>'
+            +'<input type="text" id="blok-lok-'+aKey+'" placeholder="cth. Haluan / Kiri depan"/>'
+          +'</div>'
+        +'</div>'
+        +'<div class="blok-save-row">'
+          +'<button class="btn btn-g btn-sm" onclick="blokHideAdd(\''+alatName+'\')" type="button">Batal</button>'
+          +'<button class="btn btn-p btn-sm" onclick="blokSaveItem(\''+alatName+'\')" type="button">Simpan</button>'
+        +'</div>'
+      +'</div>'
+    +'</div>';
+  }).join('');
+}
+
+function aKey(a){return a.replace(/[^a-zA-Z0-9]/g,'_');}
+
+function blokShowAdd(alatName){
+  var k=aKey(alatName);
+  document.getElementById('blok-add-'+k).classList.remove('hidden');
+  setTimeout(function(){
+    var ta=document.getElementById('blok-pek-'+k);
+    if(ta)ta.focus();
+  },80);
+}
+function blokHideAdd(alatName){
+  var k=aKey(alatName);
+  document.getElementById('blok-add-'+k).classList.add('hidden');
+  document.getElementById('blok-pek-'+k).value='';
+  document.getElementById('blok-lok-'+k).value='';
+}
+function blokSaveItem(alatName){
+  var k=aKey(alatName);
+  if(!selKapals.length){toast('⚠️ Pilih kapal dulu');return;}
+  var kapal=document.getElementById('blok-kapal-'+k).value;
+  var pek=document.getElementById('blok-pek-'+k).value.trim();
+  var lok=document.getElementById('blok-lok-'+k).value.trim();
+  if(!pek){toast('⚠️ Isi rincian pekerjaan');return;}
+  if(!blokData[alatName]) blokData[alatName]=[];
+  blokData[alatName].push({kapal:kapal,pekerjaan:pek,lokasi:lok});
+  renderBlok();
+  toast('✅ Pekerjaan ditambahkan');
+}
+function blokRemoveItem(alatName,idx){
+  blokData[alatName].splice(idx,1);
+  renderBlok();
+}
+function blokSetField(alatName,idx,field,val){
+  if(blokData[alatName]&&blokData[alatName][idx]) blokData[alatName][idx][field]=val;
+}
+
+/* ── PREVIEW WA ── */
+function genPreview(){
+  if(!selKapals.length){toast('⚠️ Pilih kapal / project dulu');return;}
+  if(!selAlats.length){toast('⚠️ Pilih alat berat dulu');return;}
+  if(!curWaktu){toast('⚠️ Pilih waktu / sesi dulu');return;}
+
+  var dt=fmtTgl(v('tgl'));
+  var txt='📋 *REQUEST HEAVY EQUIPMENT*\n\n';
+  txt+='Tanggal : *'+dt.tgl+'*\n';
+  txt+='Hari: *'+dt.hari+'*\n';
+  txt+='Subkontraktor : *'+SUBCON_SHORT+'*\n';
+  txt+='Project : *'+selKapals.join(', ')+'*\n';
+  txt+='Waktu : *'+curWaktu+'*\n';
+  txt+='Alat Berat : *'+selAlats.join(' & ')+'*\n';
+
+  /* Blok pekerjaan — per project/kapal */
+  var hasBlok=false;
+  selKapals.forEach(function(kpl){
+    var kplHasBlok=false;
+    var kplTxt='';
+    selAlats.forEach(function(alat){
+      var items=(blokData[alat]||[]).filter(function(it){return it.kapal===kpl;});
+      if(!items.length)return;
+      if(!kplHasBlok){kplHasBlok=true;}
+      kplTxt+='\n*'+alat+'*\n';
+      items.forEach(function(it,i){
+        kplTxt+=(i+1)+'. '+it.pekerjaan+'\n';
+        if(it.lokasi) kplTxt+='📍 '+it.lokasi+'\n';
+      });
+    });
+    if(kplHasBlok){
+      if(!hasBlok){txt+='\nPekerjaan:\n';hasBlok=true;}
+      txt+='\n*`'+kpl+'`*\n'+kplTxt;
+    }
+  });
+
+  var rekom=v('rekomendasi');
+  if(rekom) txt+='\n💡 Rekomendasi: *'+rekom+'*';
+
+  document.getElementById('prev-box').textContent=txt.trimEnd();
+  document.getElementById('prev-section').style.display='block';
+  setTimeout(function(){document.getElementById('prev-section').scrollIntoView({behavior:'smooth',block:'nearest'});},100);
+}
+
+function copyPrev(){
+  var txt=document.getElementById('prev-box').textContent;
+  if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){toast('\u2705 Teks berhasil disalin');});}
+  else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);toast('\u2705 Teks berhasil disalin');}
+}
+function shareWA(){
+  if(!document.getElementById('prev-box').textContent)genPreview();
+  window.open('https://wa.me/?text='+encodeURIComponent(document.getElementById('prev-box').textContent),'_blank');
+}
+
+/* ── SIMPAN GAS ── */
+function saveToGAS(){
+  if(!selKapals.length){toast('\u26A0\uFE0F Pilih kapal dulu');return;}
+  if(!selAlats.length){toast('\u26A0\uFE0F Pilih alat berat dulu');return;}
+  if(!curWaktu){toast('\u26A0\uFE0F Pilih waktu dulu');return;}
+  var payload={
+    action:'add',sheet:'request_alat_berat',
+    data:{
+      tanggal:v('tgl')||today(),
+      subkontraktor:SUBCON,
+      project_kapal:selKapals.join(', '),
+      waktu:curWaktu,
+      alat_berat:selAlats.join(', '),
+      rekomendasi:v('rekomendasi')||'-',
+      blok_pekerjaan:JSON.stringify(blokData),
+      created_at:new Date().toISOString(),
+    }
+  };
+  toast('\u23F3 Menyimpan...');
+  fetch(GAS,{method:'POST',body:JSON.stringify(payload),headers:{'Content-Type':'text/plain'}})
+    .then(function(r){return r.json();})
+    .then(function(r){
+      if(r.status==='success') toast('\u2705 Request berhasil disimpan');
+      else toast('\u26A0\uFE0F '+(r.message||'Gagal menyimpan'));
+    })
+    .catch(function(){toast('\u26A0\uFE0F Koneksi gagal');});
+}
+
+/* ── DIALOG ── */
+function showDlg(ttl,desc,okLbl,action){
+  dlgAction=action;
+  document.getElementById('dlg-ttl').textContent=ttl;
+  document.getElementById('dlg-desc').textContent=desc;
+  document.getElementById('dlg-ok').textContent=okLbl;
+  document.getElementById('dlg-ov').classList.add('open');
+}
+function closeDlg(){document.getElementById('dlg-ov').classList.remove('open');dlgAction=null;}
+function doDlg(){if(dlgAction)dlgAction();}
+
+/* ── INIT RENDER ── */
+renderMSList('kapal');renderMSChips('kapal');
+renderMSList('alat');renderMSChips('alat');
+renderBlok();
+</script>
+</body>
+</html>

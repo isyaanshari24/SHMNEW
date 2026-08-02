@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="theme-color" id="tc" content="#0f1117"/>
+<title>Laporan Kendala — PT. SHM</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#f8fafb;--fg:#111318;--card:#fff;
+  --muted:#f1f3f4;--muted-fg:#6b7280;
+  --primary:#16a34a;--primary-fg:#f0fdf4;
+  --p8:rgba(22,163,74,.08);--p12:rgba(22,163,74,.12);
+  --p15:rgba(22,163,74,.15);--p30:rgba(22,163,74,.30);
+  --border:rgba(0,0,0,.09);--border2:rgba(0,0,0,.05);
+  --ib:rgba(0,0,0,.03);--ibr:rgba(0,0,0,.12);
+  --ring:#16a34a;
+  --red:#dc2626;--r10:rgba(220,38,38,.10);--r20:rgba(220,38,38,.18);
+  --amber:#f59e0b;--a10:rgba(245,158,11,.10);--a30:rgba(245,158,11,.30);
+  --orange:#f97316;--o10:rgba(249,115,22,.10);--o30:rgba(249,115,22,.30);
+  --r:0.875rem;
+}
+[data-theme=dark]{
+  --bg:#0f1117;--fg:#f1f5f9;--card:#161b24;
+  --muted:#1e2533;--muted-fg:#8b9ab1;
+  --primary:#22c55e;--primary-fg:#052e16;
+  --p8:rgba(34,197,94,.08);--p12:rgba(34,197,94,.12);
+  --p15:rgba(34,197,94,.15);--p30:rgba(34,197,94,.30);
+  --border:rgba(255,255,255,.07);--border2:rgba(255,255,255,.04);
+  --ib:rgba(255,255,255,.04);--ibr:rgba(255,255,255,.10);
+  --ring:#22c55e;
+  --red:#f87171;--r10:rgba(248,113,113,.12);--r20:rgba(248,113,113,.22);
+  --amber:#fbbf24;--a10:rgba(251,191,36,.10);--a30:rgba(251,191,36,.30);
+  --orange:#fb923c;--o10:rgba(251,146,60,.10);--o30:rgba(251,146,60,.30);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-tap-highlight-color:transparent}
+body{font-family:'Geist',-apple-system,sans-serif;font-size:14px;line-height:1.5;
+  color:var(--fg);background:var(--bg);min-height:100dvh;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+/* HEADER */
+.hdr{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;
+  height:56px;padding:0 16px;
+  background:color-mix(in srgb,var(--bg) 85%,transparent);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border)}
+.hdr-logo{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.hdr-logo svg rect{fill:var(--o10)}
+.hdr-logo svg path{stroke:var(--orange)}
+.hdr-ttl{font-size:15px;font-weight:700;letter-spacing:-.2px}
+.hdr-right{display:flex;gap:6px;flex-shrink:0}
+.icon-btn{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;background:var(--muted);border:1px solid var(--border);
+  font-size:15px;transition:background .15s}
+.icon-btn:hover{background:var(--o10)}
+
+/* BODY */
+.body{padding:14px 16px 40px;max-width:600px;margin:0 auto}
+
+/* SECTION LABEL */
+.slbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;
+  color:var(--muted-fg);margin-bottom:8px}
+
+/* CARD */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  overflow:hidden;margin-bottom:12px}
+.card-hdr{padding:13px 16px;border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:10px}
+.cico{width:30px;height:30px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.cg{background:var(--p12)} .ca{background:var(--a10)}
+.co{background:var(--o10)} .cr{background:var(--r10)}
+.card-ttl{font-size:13px;font-weight:700}
+.card-sub{font-size:11px;color:var(--muted-fg);margin-top:1px}
+.card-body{padding:16px}
+
+/* FORM */
+.fs{display:flex;flex-direction:column;gap:12px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:380px){.fr{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:5px}
+.flbl{font-size:12px;font-weight:600;color:var(--fg)}
+.flbl .opt{font-weight:400;color:var(--muted-fg);font-size:11px}
+input[type=text],input[type=date]{
+  font-family:'Geist',sans-serif;font-size:14px;color:var(--fg);
+  background:var(--ib);border:1px solid var(--ibr);border-radius:10px;
+  padding:0 12px;width:100%;height:40px;outline:none;
+  transition:border-color .15s,box-shadow .15s}
+input[type=text]:focus,input[type=date]:focus{
+  border-color:var(--ring);box-shadow:0 0 0 3px var(--p15)}
+input::placeholder{color:var(--muted-fg)}
+input[type=date]{font-family:'Geist Mono',monospace;font-size:13px}
+textarea{
+  font-family:'Geist',sans-serif;font-size:14px;color:var(--fg);
+  background:var(--ib);border:1px solid var(--ibr);border-radius:10px;
+  padding:10px 12px;width:100%;min-height:90px;outline:none;resize:vertical;
+  transition:border-color .15s,box-shadow .15s}
+textarea:focus{border-color:var(--ring);box-shadow:0 0 0 3px var(--p15)}
+textarea::placeholder{color:var(--muted-fg)}
+
+/* KAPAL MULTI-SELECT */
+.kapal-selected-wrap{
+  display:flex;flex-wrap:wrap;gap:6px;
+  min-height:36px;margin-bottom:10px;
+}
+.kapal-selected-chip{
+  display:flex;align-items:center;gap:5px;
+  background:var(--p12);color:var(--primary);border:1px solid var(--p30);
+  border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;
+}
+.kapal-chip-del{font-size:14px;line-height:1;opacity:.7;transition:opacity .15s}
+.kapal-chip-del:hover{opacity:1}
+.kapal-empty-hint{font-size:12px;color:var(--muted-fg);padding:4px 0}
+
+.kapal-list-wrap{
+  border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:10px;
+}
+.kapal-list-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 14px;font-size:13px;font-weight:500;
+  border-bottom:1px solid var(--border2);cursor:pointer;
+  transition:background .1s;
+}
+.kapal-list-item:last-child{border-bottom:none}
+.kapal-list-item:hover{background:var(--p8)}
+.kapal-list-item.on{color:var(--primary);font-weight:700;background:var(--p8)}
+.kapal-list-chk{
+  width:20px;height:20px;border-radius:5px;flex-shrink:0;
+  border:1.5px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;transition:all .15s;
+}
+.kapal-list-item.on .kapal-list-chk{
+  background:var(--primary);border-color:var(--primary);color:var(--primary-fg);
+}
+.kapal-list-empty{padding:14px;text-align:center;font-size:13px;color:var(--muted-fg)}
+
+.kapal-actions{display:flex;gap:8px;flex-wrap:wrap}
+.kapal-action-add{
+  display:flex;align-items:center;gap:6px;
+  padding:8px 14px;border-radius:9px;font-size:12px;font-weight:600;
+  border:1.5px dashed var(--border);color:var(--muted-fg);
+  transition:all .15s;
+}
+.kapal-action-add:hover{border-color:var(--primary);color:var(--primary);background:var(--p8)}
+.kapal-action-del{
+  display:flex;align-items:center;gap:6px;
+  padding:8px 14px;border-radius:9px;font-size:12px;font-weight:600;
+  border:1.5px solid var(--border);color:var(--muted-fg);background:var(--muted);
+  transition:all .15s;
+}
+.kapal-action-del:hover{border-color:var(--red);color:var(--red);background:var(--r10)}
+
+.kapal-add-form{
+  display:none;margin-top:10px;
+  background:var(--muted);border:1px solid var(--border);
+  border-radius:10px;padding:12px;flex-direction:column;gap:8px;
+}
+.kapal-add-form.open{display:flex}
+.kapal-add-row{display:flex;gap:8px}
+.kapal-add-row input{flex:1}
+
+/* JENIS KENDALA — textarea + quick tags */
+.kendala-textarea-wrap{position:relative}
+.char-count{position:absolute;bottom:8px;right:10px;
+  font-size:11px;color:var(--muted-fg);pointer-events:none}
+.quick-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.qtag{
+  padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;
+  border:1.5px solid var(--border);color:var(--muted-fg);background:var(--muted);
+  transition:all .15s;
+}
+.qtag:hover{border-color:var(--orange);color:var(--orange);background:var(--o10)}
+.qtag.on{background:var(--orange);color:#fff;border-color:var(--orange)}
+
+/* STATUS TOGGLE */
+.status-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.status-btn{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  padding:10px;border-radius:10px;font-size:13px;font-weight:600;
+  border:1.5px solid var(--border);color:var(--muted-fg);background:var(--muted);
+  transition:all .15s;
+}
+.status-btn.on-ongoing{background:var(--o10);border-color:var(--o30);color:var(--orange)}
+.status-btn.on-resolved{background:var(--p12);border-color:var(--p30);color:var(--primary)}
+
+/* HISTORY LIST */
+.history-item{
+  background:var(--muted);border:1px solid var(--border);
+  border-radius:12px;padding:13px 14px;margin-bottom:8px;
+}
+.history-item:last-child{margin-bottom:0}
+.hi-header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px}
+.hi-kapal{font-size:13px;font-weight:700;color:var(--fg);flex:1;min-width:0}
+.hi-tgl{font-size:11px;color:var(--muted-fg);white-space:nowrap;flex-shrink:0}
+.hi-jenis{
+  display:inline-flex;align-items:center;
+  font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px;
+  background:var(--o10);color:var(--orange);border:1px solid var(--o30);
+  margin-bottom:6px;max-width:100%;word-break:break-word;
+}
+.hi-desc{font-size:12px;color:var(--muted-fg);line-height:1.5;margin-bottom:8px}
+.hi-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hi-meta{font-size:11px;color:var(--muted-fg);display:flex;align-items:center;gap:4px}
+.hi-status{
+  font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;
+}
+.hs-ongoing{background:var(--o10);color:var(--orange)}
+.hs-resolved{background:var(--p12);color:var(--primary)}
+.hi-del{margin-left:auto;color:var(--muted-fg);border-radius:6px;padding:3px 6px;
+  font-size:12px;transition:color .15s,background .15s}
+.hi-del:hover{color:var(--red);background:var(--r10)}
+
+/* PREVIEW */
+.prev-box{background:var(--muted);border:1px solid var(--border);border-radius:12px;
+  padding:14px;font-family:'Geist Mono',monospace;font-size:12px;line-height:1.9;
+  color:var(--fg);white-space:pre-wrap;overflow-x:auto}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:42px;padding:0 18px;border-radius:12px;font-size:14px;font-weight:700;
+  transition:all .15s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-p{background:var(--primary);color:var(--primary-fg)}
+.btn-p:hover{filter:brightness(1.05)}
+.btn-o{background:transparent;color:var(--fg);border:1.5px solid var(--border)}
+.btn-o:hover{background:var(--muted)}
+.btn-g{background:var(--muted);color:var(--fg);border:1px solid var(--border)}
+.btn-g:hover{border-color:var(--primary);color:var(--primary)}
+.btn-sm{height:34px;padding:0 12px;font-size:12px;border-radius:9px}
+.btn-fw{width:100%}
+.brow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.brow2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+
+/* EMPTY STATE */
+.empty{text-align:center;padding:24px 0;color:var(--muted-fg)}
+.empty svg{width:28px;height:28px;stroke:var(--muted-fg);fill:none;margin:0 auto 8px;display:block;
+  opacity:.35;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.empty p{font-size:12px}
+
+/* DIALOG */
+.overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.5);
+  display:none;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.dlg{background:var(--card);border-radius:20px 20px 0 0;padding:24px 20px 32px;
+  width:100%;max-width:420px;border-top:1px solid var(--border)}
+.dlg-ttl{font-size:16px;font-weight:800;margin-bottom:6px}
+.dlg-desc{font-size:13px;color:var(--muted-fg);margin-bottom:20px;line-height:1.5}
+.dlg-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dlg-cancel{background:var(--muted);color:var(--fg);height:44px;border-radius:12px;font-size:14px;font-weight:700}
+.dlg-ok{background:var(--red);color:#fff;height:44px;border-radius:12px;font-size:14px;font-weight:700}
+
+/* TOAST */
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(6px);
+  background:var(--fg);color:var(--bg);padding:10px 20px;border-radius:20px;
+  font-size:13px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25);
+  opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:9999;white-space:nowrap}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-logo">
+    <svg width="30" height="30" viewBox="0 0 48 48" fill="none">
+      <rect x="4" y="4" width="40" height="40" rx="11"/>
+      <path d="M15 33V15M15 33H33M24 33V22M33 33V20" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="hdr-ttl">Laporan Kendala</span>
+  </div>
+  <div class="hdr-right">
+    <button class="icon-btn" id="theme-btn" onclick="toggleTheme()">🌙</button>
+  </div>
+</header>
+
+<div class="body">
+
+  <!-- TANGGAL -->
+  <div class="card">
+    <div class="card-hdr">
+      <div class="cico ca">📅</div>
+      <div><div class="card-ttl">Tanggal</div></div>
+    </div>
+    <div class="card-body">
+      <div class="field">
+        <label class="flbl">Tanggal Kejadian</label>
+        <input type="date" id="tgl"/>
+      </div>
+    </div>
+  </div>
+
+  <!-- KAPAL / PROJECT MULTI-SELECT -->
+  <div class="card">
+    <div class="card-hdr">
+      <div class="cico cg">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2"/>
+          <path d="M7 20V10M12 20V4M17 20v-6"/>
+          <path d="M2 16l3-3 3 3 4-4 3 3 3-3 2 2"/>
+        </svg>
+      </div>
+      <div>
+        <div class="card-ttl">Kapal / Project</div>
+        <div class="card-sub">Bisa pilih lebih dari satu</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <!-- Selected chips -->
+      <div id="kapal-selected-wrap" class="kapal-selected-wrap">
+        <span class="kapal-empty-hint">Belum ada kapal dipilih</span>
+      </div>
+      <!-- List -->
+      <div class="kapal-list-wrap" id="kapal-list-wrap">
+        <div class="kapal-list-empty" id="kapal-list-empty">Belum ada kapal. Tambahkan terlebih dahulu.</div>
+      </div>
+      <!-- Actions -->
+      <div class="kapal-actions">
+        <button class="kapal-action-add" type="button" onclick="showAddKapal()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Tambah Kapal
+        </button>
+        <button class="kapal-action-del" type="button" onclick="showDelKapal()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6M9 6V4h6v2"/></svg>
+          Hapus Kapal
+        </button>
+      </div>
+      <!-- Add form -->
+      <div class="kapal-add-form" id="kapal-add-form">
+        <div class="kapal-add-row">
+          <input type="text" id="new-kapal" placeholder="Nama kapal / project baru..."/>
+          <button class="btn btn-p btn-sm" type="button" onclick="addKapal()">Tambah</button>
+          <button class="btn btn-g btn-sm" type="button" onclick="hideAddKapal()">✕</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JENIS KENDALA -->
+  <div class="card">
+    <div class="card-hdr">
+      <div class="cico co">⚠️</div>
+      <div>
+        <div class="card-ttl">Jenis Kendala</div>
+        <div class="card-sub">Tulis bebas atau ketuk tag cepat</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="kendala-textarea-wrap">
+        <textarea id="jenis-kendala" placeholder="Tulis jenis kendala yang terjadi..." maxlength="200" oninput="onKendalaInput()"></textarea>
+        <span class="char-count" id="char-ct">0/200</span>
+      </div>
+      <!-- Quick Tags -->
+      <div class="quick-tags" id="quick-tags">
+        <button class="qtag" onclick="addTag('Cuaca Buruk')">⛈️ Cuaca Buruk</button>
+        <button class="qtag" onclick="addTag('Material Terlambat')">📦 Material Terlambat</button>
+        <button class="qtag" onclick="addTag('Alat Rusak')">🔧 Alat Rusak</button>
+        <button class="qtag" onclick="addTag('Menunggu Approval')">📋 Menunggu Approval</button>
+        <button class="qtag" onclick="addTag('Kendala SDM')">👷 Kendala SDM</button>
+        <button class="qtag" onclick="addTag('Kendala Teknis')">⚙️ Kendala Teknis</button>
+        <button class="qtag" onclick="addTag('Akses Terbatas')">🚧 Akses Terbatas</button>
+        <button class="qtag" onclick="addTag('Lainnya')">📝 Lainnya</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DETAIL KENDALA -->
+  <div class="card">
+    <div class="card-hdr">
+      <div class="cico co">📝</div>
+      <div>
+        <div class="card-ttl">Detail & Dampak</div>
+        <div class="card-sub">Deskripsi, durasi, dan solusi yang diambil</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="fs">
+        <div class="field">
+          <label class="flbl">Deskripsi Kendala</label>
+          <textarea id="deskripsi" placeholder="Jelaskan kendala yang terjadi secara detail..."></textarea>
+        </div>
+        <div class="fr">
+          <div class="field">
+            <label class="flbl">Durasi Keterlambatan</label>
+            <input type="text" id="durasi" placeholder="cth. 2 jam / 1 hari"/>
+          </div>
+          <div class="field">
+            <label class="flbl">Solusi / Tindakan</label>
+            <input type="text" id="solusi" placeholder="Tindakan yang diambil"/>
+          </div>
+        </div>
+        <!-- STATUS -->
+        <div class="field">
+          <label class="flbl">Status</label>
+          <div class="status-row">
+            <button class="status-btn on-ongoing" id="st-ongoing" type="button" onclick="setStatus('ongoing')">
+              🔄 Masih Berlangsung
+            </button>
+            <button class="status-btn" id="st-resolved" type="button" onclick="setStatus('resolved')">
+              ✅ Selesai
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PREVIEW & AKSI -->
+  <div class="card">
+    <div class="card-hdr">
+      <div class="cico ca">💬</div>
+      <div>
+        <div class="card-ttl">Preview & Simpan</div>
+        <div class="card-sub">Generate laporan &amp; kirim ke WhatsApp</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="brow2">
+        <button class="btn btn-o" type="button" onclick="genPreview()">Preview WA</button>
+        <button class="btn btn-p" type="button" onclick="saveToGAS()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+            <polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>
+          </svg>
+          Simpan
+        </button>
+      </div>
+      <div id="prev-section" style="display:none;margin-top:14px">
+        <div class="prev-box" id="prev-box"></div>
+        <div class="brow">
+          <button class="btn btn-g btn-sm" style="flex:1" onclick="copyPrev()">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            Salin Teks
+          </button>
+          <button class="btn btn-p btn-sm" style="flex:1" onclick="shareWA()">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+              <polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>
+            </svg>
+            Buka WA
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIWAYAT -->
+  <div class="card">
+    <div class="card-hdr">
+      <div class="cico cr">📄</div>
+      <div>
+        <div class="card-ttl">Riwayat Laporan</div>
+        <div class="card-sub" id="hist-sub">0 laporan</div>
+      </div>
+    </div>
+    <div class="card-body" style="padding-top:10px">
+      <div id="hist-list">
+        <div class="empty">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <p>Belum ada laporan tersimpan</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- DIALOG HAPUS KAPAL -->
+<div class="overlay" id="dlg-ov" onclick="closeDlg()">
+  <div class="dlg" onclick="event.stopPropagation()">
+    <div class="dlg-ttl" id="dlg-ttl">—</div>
+    <div class="dlg-desc" id="dlg-desc">—</div>
+    <div class="dlg-btns">
+      <button class="dlg-cancel" onclick="closeDlg()">Batal</button>
+      <button class="dlg-ok" id="dlg-ok" onclick="doDlg()">Hapus</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const GAS="https://script.google.com/macros/s/AKfycbyxCw9WY7Euwr__z5Lws7hhi9TaaDCHVj6CcnjzjY_jtOgDbhIUWtilfNsvxQHBYYnzNA/exec";
+
+/* ── THEME ── */
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  document.getElementById('theme-btn').textContent=t==='dark'?'☀️':'🌙';
+  document.getElementById('tc').content=t==='dark'?'#0f1117':'#f8fafb';
+  localStorage.setItem('shm-theme',t);
+}
+function toggleTheme(){applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');}
+(function(){applyTheme(localStorage.getItem('shm-theme')||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));})();
+
+/* ── UTILS ── */
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on');},3000);}
+function today(){return new Date().toISOString().split('T')[0];}
+function fmtDate(iso){
+  if(!iso)return'—';
+  var d=new Date(iso);
+  return d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+}
+function v(id){var el=document.getElementById(id);return el?el.value.trim():'';}
+
+/* ── INIT ── */
+document.getElementById('tgl').value=today();
+
+/* ── KAPAL MULTI-SELECT ── */
+var kapals=JSON.parse(localStorage.getItem('shm-kapal')||'[]');
+var selKapals=[];
+var dlgAction=null;
+
+function saveKapals(){localStorage.setItem('shm-kapal',JSON.stringify(kapals));}
+
+function renderKapalList(){
+  var wrap=document.getElementById('kapal-list-wrap');
+  var empty=document.getElementById('kapal-list-empty');
+  if(!kapals.length){
+    wrap.innerHTML='<div class="kapal-list-empty">Belum ada kapal. Tambahkan terlebih dahulu.</div>';
+    return;
+  }
+  wrap.innerHTML=kapals.map(function(k){
+    var on=selKapals.indexOf(k)>-1;
+    return '<div class="kapal-list-item'+(on?' on':'')+'" onclick="toggleKapal(\''+k+'\')">'+
+      '<span>'+k+'</span>'+
+      '<div class="kapal-list-chk">'+(on?'✓':'')+'</div>'+
+    '</div>';
+  }).join('');
+}
+
+function renderSelectedChips(){
+  var wrap=document.getElementById('kapal-selected-wrap');
+  if(!selKapals.length){
+    wrap.innerHTML='<span class="kapal-empty-hint">Belum ada kapal dipilih</span>';
+    return;
+  }
+  wrap.innerHTML=selKapals.map(function(k){
+    return '<div class="kapal-selected-chip">'+k+
+      '<button class="kapal-chip-del" onclick="removeSelKapal(\''+k+'\')">×</button>'+
+    '</div>';
+  }).join('');
+}
+
+function toggleKapal(k){
+  var idx=selKapals.indexOf(k);
+  if(idx>-1) selKapals.splice(idx,1);
+  else selKapals.push(k);
+  renderKapalList();
+  renderSelectedChips();
+}
+
+function removeSelKapal(k){
+  selKapals=selKapals.filter(function(x){return x!==k;});
+  renderKapalList();
+  renderSelectedChips();
+}
+
+function showAddKapal(){
+  document.getElementById('kapal-add-form').classList.add('open');
+  setTimeout(function(){document.getElementById('new-kapal').focus();},80);
+}
+function hideAddKapal(){
+  document.getElementById('kapal-add-form').classList.remove('open');
+  document.getElementById('new-kapal').value='';
+}
+function addKapal(){
+  var nm=document.getElementById('new-kapal').value.trim();
+  if(!nm){toast('⚠️ Nama kapal tidak boleh kosong');return;}
+  if(kapals.indexOf(nm)>-1){toast('⚠️ Kapal sudah ada');return;}
+  kapals.push(nm);saveKapals();renderKapalList();hideAddKapal();
+  toast('✅ Kapal "'+nm+'" ditambahkan');
+}
+
+function showDelKapal(){
+  if(!kapals.length){toast('⚠️ Belum ada kapal untuk dihapus');return;}
+  /* Minta pilih dari list yg ada */
+  var opts=kapals.map(function(k,i){return (i+1)+'. '+k;}).join('\n');
+  var target=prompt('Pilih nomor kapal yang ingin dihapus:\n\n'+opts);
+  if(!target)return;
+  var idx=parseInt(target,10)-1;
+  if(isNaN(idx)||idx<0||idx>=kapals.length){toast('⚠️ Nomor tidak valid');return;}
+  var nm=kapals[idx];
+  showDlg('Hapus Kapal?','Kapal "'+nm+'" akan dihapus dari daftar.','Hapus',function(){
+    kapals.splice(idx,1);
+    selKapals=selKapals.filter(function(k){return k!==nm;});
+    saveKapals();renderKapalList();renderSelectedChips();closeDlg();
+    toast('🗑️ Kapal "'+nm+'" dihapus');
+  });
+}
+
+renderKapalList();
+renderSelectedChips();
+
+/* ── JENIS KENDALA — quick tags ── */
+var activeTags=[];
+
+function onKendalaInput(){
+  var val=v('jenis-kendala');
+  document.getElementById('char-ct').textContent=val.length+'/200';
+  /* sync active tags */
+  document.querySelectorAll('.qtag').forEach(function(b){
+    b.classList.toggle('on',val.indexOf(b.textContent.trim().replace(/^[^\s]+\s/,''))>-1);
+  });
+}
+
+function addTag(tag){
+  var ta=document.getElementById('jenis-kendala');
+  var cur=ta.value.trim();
+  /* toggle: jika sudah ada hapus, jika belum ada tambah */
+  var tagText=tag.replace(/^[^\w\s]*\s*/,''); /* strip emoji */
+  /* cari versi dengan/tanpa emoji */
+  if(cur.indexOf(tag)>-1){
+    ta.value=cur.replace(tag,'').replace(/,\s*,/g,',').replace(/^[,\s]+|[,\s]+$/g,'').trim();
+  } else {
+    ta.value=cur?(cur+', '+tag):tag;
+  }
+  onKendalaInput();
+  ta.focus();
+}
+
+/* ── STATUS ── */
+var curStatus='ongoing';
+function setStatus(s){
+  curStatus=s;
+  document.getElementById('st-ongoing').className='status-btn'+(s==='ongoing'?' on-ongoing':'');
+  document.getElementById('st-resolved').className='status-btn'+(s==='resolved'?' on-resolved':'');
+}
+
+/* ── PREVIEW WA ── */
+function genPreview(){
+  if(!selKapals.length){toast('⚠️ Pilih kapal / project dulu');return;}
+  if(!v('jenis-kendala')){toast('⚠️ Isi jenis kendala');return;}
+  var bar='\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501';
+  var txt='\u26A0\uFE0F *LAPORAN KETERLAMBATAN*\n'+bar+'\n';
+  txt+='\uD83D\uDCC5 Tanggal  : '+fmtDate(v('tgl'))+'\n';
+  txt+='\uD83D\uDEA2 Kapal    : '+selKapals.join(', ')+'\n';
+  txt+='⚠️ Kendala  : '+v('jenis-kendala')+'\n';
+  txt+=bar+'\n';
+  if(v('deskripsi')) txt+='\uD83D\uDCCB Deskripsi:\n'+v('deskripsi')+'\n\n';
+  if(v('durasi'))    txt+='\u23F1\uFE0F Durasi    : '+v('durasi')+'\n';
+  if(v('solusi'))    txt+='\u2705 Solusi    : '+v('solusi')+'\n';
+  txt+='📊 Status    : '+(curStatus==='ongoing'?'🔄 Masih Berlangsung':'✅ Selesai')+'\n';
+  txt+=bar+'\n_PT. Sumber Hayati Mandiri_';
+  document.getElementById('prev-box').textContent=txt;
+  document.getElementById('prev-section').style.display='block';
+  setTimeout(function(){document.getElementById('prev-section').scrollIntoView({behavior:'smooth',block:'nearest'});},100);
+}
+
+function copyPrev(){
+  var txt=document.getElementById('prev-box').textContent;
+  if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){toast('\u2705 Teks berhasil disalin');});}
+  else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);toast('\u2705 Teks berhasil disalin');}
+}
+function shareWA(){
+  if(!document.getElementById('prev-box').textContent)genPreview();
+  window.open('https://wa.me/?text='+encodeURIComponent(document.getElementById('prev-box').textContent),'_blank');
+}
+
+/* ── RIWAYAT (localStorage) ── */
+var histori=JSON.parse(localStorage.getItem('shm-kendala')||'[]');
+
+function saveHistori(){localStorage.setItem('shm-kendala',JSON.stringify(histori));}
+
+function renderHistori(){
+  var el=document.getElementById('hist-list');
+  var sub=document.getElementById('hist-sub');
+  sub.textContent=histori.length+' laporan';
+  if(!histori.length){
+    el.innerHTML='<div class="empty">'+
+      '<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>'+
+      '<p>Belum ada laporan tersimpan</p>'+
+    '</div>';
+    return;
+  }
+  el.innerHTML=histori.slice().reverse().map(function(h,ri){
+    var i=histori.length-1-ri;
+    var stCls=h.status==='ongoing'?'hs-ongoing':'hs-resolved';
+    var stLbl=h.status==='ongoing'?'🔄 Berlangsung':'✅ Selesai';
+    return '<div class="history-item">'+
+      '<div class="hi-header">'+
+        '<div class="hi-kapal">'+h.kapals.join(', ')+'</div>'+
+        '<div class="hi-tgl">'+h.tanggal+'</div>'+
+      '</div>'+
+      '<div class="hi-jenis">'+h.jenis+'</div>'+
+      (h.deskripsi?'<div class="hi-desc">'+h.deskripsi+'</div>':'')+
+      '<div class="hi-row">'+
+        (h.durasi?'<div class="hi-meta">⏱ '+h.durasi+'</div>':'')+
+        (h.solusi?'<div class="hi-meta">✅ '+h.solusi+'</div>':'')+
+        '<span class="hi-status '+stCls+'">'+stLbl+'</span>'+
+        '<button class="hi-del" onclick="delHistori('+i+')">🗑️ Hapus</button>'+
+      '</div>'+
+    '</div>';
+  }).join('');
+}
+
+function delHistori(i){
+  showDlg('Hapus Laporan?','Laporan kendala ini akan dihapus permanen.','Hapus',function(){
+    histori.splice(i,1);saveHistori();renderHistori();closeDlg();toast('🗑️ Laporan dihapus');
+  });
+}
+
+renderHistori();
+
+/* ── SIMPAN ── */
+function saveToGAS(){
+  if(!selKapals.length){toast('\u26A0\uFE0F Pilih kapal dulu');return;}
+  if(!v('jenis-kendala')){toast('\u26A0\uFE0F Isi jenis kendala');return;}
+  var record={
+    id:Date.now(),
+    tanggal:v('tgl')||today(),
+    kapals:selKapals,
+    jenis:v('jenis-kendala'),
+    deskripsi:v('deskripsi'),
+    durasi:v('durasi'),
+    solusi:v('solusi'),
+    status:curStatus,
+  };
+  /* simpan lokal */
+  histori.push(record);saveHistori();renderHistori();
+
+  /* kirim ke GAS */
+  var payload={
+    action:'add',sheet:'laporan_keterlambatan',
+    data:{
+      tanggal:record.tanggal,
+      project_kapal:selKapals.join(', '),
+      jenis_kendala:record.jenis,
+      deskripsi:record.deskripsi,
+      durasi:record.durasi,
+      solusi:record.solusi,
+      status:record.status,
+      created_at:new Date().toISOString(),
+    }
+  };
+  toast('\u23F3 Menyimpan...');
+  fetch(GAS,{method:'POST',body:JSON.stringify(payload),headers:{'Content-Type':'text/plain'}})
+    .then(function(r){return r.json();})
+    .then(function(r){
+      if(r.status==='success') toast('\u2705 Laporan berhasil disimpan');
+      else toast('\u26A0\uFE0F Tersimpan lokal (GAS: '+(r.message||'gagal')+')');
+    })
+    .catch(function(){toast('\u26A0\uFE0F Tersimpan lokal — koneksi gagal');});
+
+  /* reset form */
+  document.getElementById('jenis-kendala').value='';
+  document.getElementById('deskripsi').value='';
+  document.getElementById('durasi').value='';
+  document.getElementById('solusi').value='';
+  document.getElementById('char-ct').textContent='0/200';
+  document.querySelectorAll('.qtag').forEach(function(b){b.classList.remove('on');});
+  selKapals=[];renderKapalList();renderSelectedChips();
+  setStatus('ongoing');
+  document.getElementById('prev-section').style.display='none';
+  document.getElementById('tgl').value=today();
+}
+
+/* ── DIALOG ── */
+function showDlg(ttl,desc,okLbl,action){
+  dlgAction=action;
+  document.getElementById('dlg-ttl').textContent=ttl;
+  document.getElementById('dlg-desc').textContent=desc;
+  document.getElementById('dlg-ok').textContent=okLbl;
+  document.getElementById('dlg-ov').classList.add('open');
+}
+function closeDlg(){document.getElementById('dlg-ov').classList.remove('open');dlgAction=null;}
+function doDlg(){if(dlgAction)dlgAction();}
+</script>
+</body>
+</html>
